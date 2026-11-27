@@ -56,26 +56,6 @@ TP9DPBO2526C1/
 
 Aplikasi ini mengelola data rekrutmen karyawan yang terdiri atas dua modul mandiri: **Kandidat** (`index.php`) dan **Lowongan Pekerjaan** (`lowongan.php`). Seluruh aplikasi dibangun mengikuti pola **Model–View–Presenter (MVP)** varian **Strict Passive View** dengan komunikasi berbasis *interface* (*contract*).
 
-```mermaid
-flowchart LR
-    IDX["index.php"] --> KP1["KontrakPresenter"]
-    LOW["lowongan.php"] --> KP2["KontrakPresenterLowongan"]
-    PK["PresenterKandidat"] -.implements.-> KP1
-    PL["PresenterLowongan"] -.implements.-> KP2
-    PK --> KM1["KontrakModel"]
-    PK --> KV["KontrakView"]
-    PL --> KM2["KontrakModelLowongan"]
-    PL --> KV
-    TK["TabelKandidat"] -.implements.-> KM1
-    TL["TabelLowongan"] -.implements.-> KM2
-    TK --> DB["DB (PDO)"]
-    TL --> DB
-    VK["ViewKandidat"] -.implements.-> KV
-    VL["ViewLowongan"] -.implements.-> KV
-    VK --> TPL["template/*.html"]
-    VL --> TPL
-```
-
 ### Pembagian Komponen
 
 1. **Model (`project/models/`)**
@@ -110,14 +90,6 @@ Database `mvp_kandidat_db` menggunakan engine `InnoDB` dengan dua tabel mandiri 
    - `lokasi` (`VARCHAR(100)`, `NOT NULL`)
    - `kuota` (`INT`, `NOT NULL`, default `1`)
    - `status` (`ENUM('Dibuka','Ditutup')`, `NOT NULL`, default `'Dibuka'`) — diurutkan agar status `Dibuka` tampil lebih dulu
-
-### Cara Menjalankan
-1. Import file `mvp_db.sql` ke MySQL / phpMyAdmin (otomatis membuat database `mvp_kandidat_db`, tabel `kandidat`, tabel `lowongan`, dan data awal).
-2. Letakkan folder `project/` di `htdocs/` (XAMPP/LAMPP) atau jalankan PHP built-in server dari dalam `project/`:
-   ```bash
-   php -S localhost:8000 -t project
-   ```
-3. Akses halaman **Kandidat** di `http://localhost:8000/index.php` dan **Lowongan** di `http://localhost:8000/lowongan.php`.
 
 ---
 
